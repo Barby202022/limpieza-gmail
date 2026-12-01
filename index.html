@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bandeja Limpia — Ordená tu Gmail en una tarde</title>
+<meta name="description" content="Guía paso a paso para limpiar y ordenar tu Gmail con etiquetas y filtros automáticos. Pago único.">
+<style>
+  :root{
+    --ink:#2a2f3a; --muted:#6b7280; --bg:#f7f6f2; --paper:#ffffff;
+    --line:#e6e3dc; --accent:#3d8b7d; --accent-soft:#e6f0ed; --warn:#e07a5f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  a{color:var(--accent)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  svg{display:block;max-width:100%;height:auto}
+
+  header{padding:24px 0}
+  header .wrap{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-weight:700;font-size:19px;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+  .logo i{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+  nav a{margin-left:22px;text-decoration:none;color:var(--muted);font-size:15px}
+  nav a:hover{color:var(--ink)}
+
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:48px 0 80px}
+  .hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.08;letter-spacing:-1.2px;margin:0 0 20px;font-weight:750}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .lead{font-size:19px;color:var(--muted);margin:0 0 32px;max-width:500px}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:15px 26px;border-radius:999px;font-size:16px}
+  .btn.accent{background:var(--accent)}
+  .btn.accent:hover{background:#327366}
+  .link{margin-left:18px;color:var(--ink);font-weight:600;text-decoration:none;font-size:16px}
+  .small{font-size:14px;color:var(--muted)}
+
+  section{padding:88px 0}
+  .eyebrow{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
+  h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.7px;line-height:1.15;margin:0 0 14px;font-weight:720}
+  .sub{color:var(--muted);margin:0 0 44px;max-width:560px;font-size:18px}
+
+  .pains{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .pain{text-align:center}
+  .pain svg{margin:0 auto 14px;width:150px}
+  .pain h3{font-size:18px;margin:0 0 6px}
+  .pain p{margin:0 auto;color:var(--muted);font-size:16px;max-width:260px}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 22px}
+  .step svg{width:44px;margin-bottom:16px}
+  .step .n{font-size:13px;color:var(--muted);font-weight:600}
+  .step h3{margin:2px 0 8px;font-size:18px}
+  .step p{margin:0;color:var(--muted);font-size:15.5px}
+
+  .after{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .tags{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+  .tag{display:flex;align-items:center;gap:10px;font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .tag b{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .tag span{margin-left:auto;color:var(--muted);font-size:13px}
+
+  .includes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;max-width:820px}
+  .includes li{padding-left:30px;position:relative}
+  .includes li:before{content:"";position:absolute;left:2px;top:6px;width:14px;height:8px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+
+  .price-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .price-box{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:38px}
+  .price{font-size:56px;font-weight:760;letter-spacing:-1.5px;margin:4px 0 4px}
+  .price small{font-size:18px;color:var(--muted);font-weight:500;letter-spacing:0}
+  .price-box .btn{display:block;text-align:center;margin-top:22px}
+
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";color:var(--muted);font-weight:400;font-size:22px;line-height:1}
+  details[open] summary:after{content:"–"}
+  details p{color:var(--muted);margin:10px 0 0;max-width:680px}
+  .faq{max-width:760px}
+
+  footer{padding:40px 0 56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+  @media (max-width:860px){
+    .hero,.after,.price-wrap{grid-template-columns:1fr}
+    .hero{padding-top:20px}
+    .pains{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .includes{grid-template-columns:1fr}
+    nav{display:none}
+  }
+  @media (max-width:520px){.steps{grid-template-columns:1fr}.link{display:block;margin:16px 0 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo"><i></i>Bandeja Limpia</div>
+    <nav>
+      <a href="#como">Cómo funciona</a>
+      <a href="#precio">Precio</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div>
+      <h1>¿Tu Gmail te estresa?<br><em>Ordenalo en una tarde.</em></h1>
+      <p class="lead">Una guía paso a paso para separar lo importante de la publicidad, armar etiquetas que se completan solas y borrar miles de mails sin miedo a perder nada.</p>
+      <a class="btn accent" href="#precio">Quiero la guía — $10.000</a>
+      <a class="link" href="#como">Ver cómo funciona →</a>
+    </div>
+
+    <!-- Ilustración: persona estresada frente a la compu -->
+    <svg viewBox="0 0 420 340" role="img" aria-label="Persona estresada frente a la computadora con muchos mails volando">
+      <circle cx="210" cy="175" r="150" fill="#ece9e1"/>
+      <g fill="none" stroke="#2a2f3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <!-- sobres volando -->
+        <g fill="#fff">
+          <g transform="translate(62 70) rotate(-18)"><rect width="52" height="36" rx="4"/><path d="M2 3 L26 21 L50 3" fill="none"/></g>
+          <g transform="translate(300 52) rotate(14)"><rect width="52" height="36" rx="4"/><path d="M2 3 L26 21 L50 3" fill="none"/></g>
+          <g transform="translate(40 190) rotate(10)"><rect width="46" height="32" rx="4"/><path d="M2 3 L23 19 L44 3" fill="none"/></g>
+          <g transform="translate(330 170) rotate(-12)"><rect width="46" height="32" rx="4"/><path d="M2 3 L23 19 L44 3" fill="none"/></g>
+          <g transform="translate(150 22) rotate(6)"><rect width="40" height="28" rx="4"/><path d="M2 3 L20 16 L38 3" fill="none"/></g>
+          <g transform="translate(262 112) rotate(-24)"><rect width="38" height="26" rx="4"/><path d="M2 3 L19 15 L36 3" fill="none"/></g>
+        </g>
+        <!-- líneas de movimiento -->
+        <path d="M124 60 q8 -6 16 0" opacity=".45"/>
+        <path d="M292 44 q-8 -6 -16 0" opacity=".45"/>
+        <path d="M96 236 q8 6 16 0" opacity=".45"/>
+        <!-- cuerpo -->
+        <path d="M140 300 C140 240 170 222 210 222 C250 222 280 240 280 300" fill="#fff"/>
+        <!-- brazos a la cabeza -->
+        <path d="M160 240 C142 210 146 172 166 152"/>
+        <path d="M260 240 C278 210 274 172 254 152"/>
+        <!-- cabeza -->
+        <circle cx="210" cy="160" r="40" fill="#fff"/>
+        <circle cx="168" cy="148" r="10" fill="#fff"/>
+        <circle cx="252" cy="148" r="10" fill="#fff"/>
+        <!-- pelo despeinado -->
+        <path d="M176 138 l5 -17 l8 12 l6 -19 l8 14 l6 -18 l8 16 l6 -14 l6 15 l5 -7"/>
+        <!-- ojos -->
+        <circle cx="196" cy="160" r="6" fill="#fff"/>
+        <circle cx="224" cy="160" r="6" fill="#fff"/>
+        <circle cx="196" cy="161" r="2" fill="#2a2f3a"/>
+        <circle cx="224" cy="161" r="2" fill="#2a2f3a"/>
+        <!-- cejas preocupadas -->
+        <path d="M187 150 l11 -5"/><path d="M233 150 l-11 -5"/>
+        <!-- boca ondulada -->
+        <path d="M198 182 q3.5 -5 7 0 q3.5 5 7 0 q3.5 -5 7 0"/>
+        <!-- gotas de sudor -->
+        <path d="M262 120 q6 9 0 13 q-6 -4 0 -13z" fill="#cfe3de" stroke-width="2.5"/>
+        <path d="M150 120 q5 7 0 10 q-5 -3 0 -10z" fill="#cfe3de" stroke-width="2.5"/>
+        <!-- laptop de espaldas -->
+        <path d="M110 318 L310 318"/>
+        <rect x="140" y="236" width="140" height="82" rx="8" fill="#fff"/>
+        <circle cx="210" cy="277" r="5"/>
+      </g>
+      <!-- notificación -->
+      <circle cx="286" cy="238" r="22" fill="#e07a5f"/>
+      <text x="286" y="244" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#fff">99+</text>
+    </svg>
+  </div>
+
+  <!-- ¿TE PASA ESTO? -->
+  <section style="background:var(--paper)">
+    <div class="wrap">
+      <p class="eyebrow">¿Te pasa esto?</p>
+      <h2>El mail importante se pierde entre la publicidad.</h2>
+      <p class="sub">Turnos médicos, recibos de sueldo, mensajes de la escuela… todo mezclado con ofertas que nunca pediste.</p>
+      <div class="pains">
+        <div class="pain">
+          <svg viewBox="0 0 160 130" aria-hidden="true">
+            <g fill="#fff" stroke="#2a2f3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="16" y="86" width="60" height="34" rx="4"/>
+              <g transform="rotate(-8 50 85)"><rect x="22" y="68" width="58" height="34" rx="4"/></g>
+              <g transform="rotate(6 46 67)"><rect x="14" y="50" width="58" height="34" rx="4"/><path d="M16 53 l27 19 l27 -19" fill="none"/></g>
+              <circle cx="112" cy="54" r="24"/><path d="M129 72 l18 20" stroke-width="5"/>
+            </g>
+            <text x="112" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" fill="#2a2f3a" font-weight="700">?</text>
+          </svg>
+          <h3>No encontrás nada</h3>
+          <p>Buscás un turno o una factura y aparecen 40 promos antes.</p>
+        </div>
+        <div class="pain">
+          <svg viewBox="0 0 160 130" aria-hidden="true">
+            <g fill="#fff" stroke="#2a2f3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="52" y="12" width="56" height="108" rx="10"/><path d="M72 22 h16"/>
+              <rect x="60" y="34" width="40" height="14" rx="4"/><rect x="60" y="54" width="40" height="14" rx="4"/><rect x="60" y="74" width="40" height="14" rx="4"/>
+              <path d="M34 44 q-8 10 0 20" fill="none"/><path d="M22 38 q-12 16 0 32" fill="none" opacity=".45"/>
+              <path d="M126 44 q8 10 0 20" fill="none"/><path d="M138 38 q12 16 0 32" fill="none" opacity=".45"/>
+            </g>
+            <circle cx="106" cy="16" r="12" fill="#e07a5f"/>
+          </svg>
+          <h3>Notificaciones sin parar</h3>
+          <p>El celular vibra todo el día y casi nunca es algo que te importe.</p>
+        </div>
+        <div class="pain">
+          <svg viewBox="0 0 160 130" aria-hidden="true">
+            <g fill="#fff" stroke="#2a2f3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M50 46 a13 13 0 0 1 14 -18 a18 18 0 0 1 33 2 a12 12 0 0 1 11 16 z"/>
+              <path d="M66 56 l-4 9" fill="none"/><path d="M82 56 l-4 9" fill="none"/><path d="M98 56 l-4 9" fill="none"/>
+              <path d="M56 130 q0 -20 24 -20 q24 0 24 20"/>
+              <circle cx="80" cy="92" r="16"/>
+              <path d="M72 90 h5 M83 90 h5" fill="none"/><path d="M74 101 q6 -5 12 0" fill="none"/>
+            </g>
+          </svg>
+          <h3>Te da pereza abrirlo</h3>
+          <p>Ves "11.000 sin leer" y preferís no mirar. Y ahí se pierden cosas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como">
+    <div class="wrap">
+      <p class="eyebrow">El método</p>
+      <h2>Cuatro pasos. Lo hacés vos, a tu ritmo.</h2>
+      <p class="sub">Nadie te pide tu contraseña. Todo se hace en tu propia cuenta, desde la computadora.</p>
+      <div class="steps">
+        <div class="step">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#3d8b7d" stroke-width="2.6" stroke-linecap="round"><circle cx="19" cy="19" r="11"/><path d="M27 27 l9 9"/></g></svg>
+          <div class="n">Paso 1</div><h3>Diagnóstico</h3><p>En 5 minutos ves de dónde viene el desorden.</p>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#3d8b7d" stroke-width="2.6" stroke-linejoin="round"><path d="M6 8 h16 l16 16 l-14 14 l-18 -18z"/><circle cx="14" cy="16" r="2.5"/></g></svg>
+          <div class="n">Paso 2</div><h3>Etiquetas</h3><p>Carpetas para lo importante y una "Limpiar" para lo que sobra.</p>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#3d8b7d" stroke-width="2.6" stroke-linejoin="round"><path d="M6 8 h32 l-12 15 v12 l-8 4 v-16z"/></g></svg>
+          <div class="n">Paso 3</div><h3>Filtros</h3><p>Cada mail se etiqueta solo. También los miles que ya tenés.</p>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#3d8b7d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12 h28"/><path d="M17 12 v-4 h10 v4"/><path d="M11 12 l2 26 h18 l2 -26"/><path d="M19 19 v12 M25 19 v12"/></g></svg>
+          <div class="n">Paso 4</div><h3>Limpieza segura</h3><p>Revisás y borrás con un clic. Se recupera durante 30 días.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESPUÉS -->
+  <section style="background:var(--paper)">
+    <div class="wrap after">
+      <svg viewBox="0 0 420 320" role="img" aria-label="Persona tranquila con sus mails ordenados en carpetas">
+        <circle cx="210" cy="165" r="145" fill="#e6f0ed"/>
+        <g fill="none" stroke="#2a2f3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <!-- cuerpo -->
+          <path d="M110 300 C110 240 140 220 180 220 C220 220 250 240 250 300" fill="#fff"/>
+          <!-- cabeza -->
+          <circle cx="180" cy="160" r="40" fill="#fff"/>
+          <path d="M142 152 q6 -36 40 -34 q32 2 36 32"/>
+          <!-- ojos cerrados felices -->
+          <path d="M164 162 q6 -6 12 0"/><path d="M186 162 q6 -6 12 0"/>
+          <!-- sonrisa -->
+          <path d="M168 178 q12 10 24 0"/>
+          <!-- taza -->
+          <path d="M214 266 h26 v20 a8 8 0 0 1 -8 8 h-10 a8 8 0 0 1 -8 -8z" fill="#fff"/>
+          <path d="M240 271 q10 0 10 8 q0 8 -10 8"/>
+          <path d="M222 256 q-4 -6 0 -12" opacity=".45"/><path d="M232 256 q-4 -6 0 -12" opacity=".45"/>
+          <!-- carpetas ordenadas -->
+          <g fill="#fff">
+            <path d="M290 70 h22 l6 7 h36 v36 h-64z"/>
+            <path d="M290 128 h22 l6 7 h36 v36 h-64z"/>
+            <path d="M290 186 h22 l6 7 h36 v36 h-64z"/>
+          </g>
+        </g>
+        <rect x="292" y="90" width="60" height="5" rx="2" fill="#e07a5f"/>
+        <rect x="292" y="148" width="60" height="5" rx="2" fill="#3d8b7d"/>
+        <rect x="292" y="206" width="60" height="5" rx="2" fill="#8a94a6"/>
+        <circle cx="104" cy="96" r="22" fill="#fff" stroke="#3d8b7d" stroke-width="3"/>
+        <path d="M94 96 l7 7 l13 -14" fill="none" stroke="#3d8b7d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <p class="eyebrow">Así queda</p>
+        <h2>Cada cosa en su lugar.<br>Sin esfuerzo.</h2>
+        <p class="sub" style="margin-bottom:0">Lo importante tiene su etiqueta. La publicidad cae sola en "Limpiar" y la borrás cuando quieras.</p>
+        <div class="tags">
+          <div class="tag"><b style="background:#e07a5f"></b>Salud / Turnos<span>se completa solo</span></div>
+          <div class="tag"><b style="background:#3d8b7d"></b>Trabajo / Recibos de sueldo<span>se completa solo</span></div>
+          <div class="tag"><b style="background:#8a94a6"></b>Escuela / Tutor<span>se completa solo</span></div>
+          <div class="tag"><b style="background:#d9d5cc"></b>Limpiar / Promociones<span>para borrar</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ INCLUYE -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Qué incluye</p>
+      <h2>Todo lo que necesitás, nada de más.</h2>
+      <p class="sub">Escrita en criollo, sin palabras técnicas.</p>
+      <ul class="includes">
+        <li>Paso a paso con cada clic explicado</li>
+        <li>Búsquedas listas para copiar y pegar</li>
+        <li>Filtros de ejemplo para adaptar a tus mails</li>
+        <li>Cómo liberar espacio cuando Gmail se llena</li>
+        <li>Los errores más comunes y cómo evitarlos</li>
+        <li>Rutina de 10 minutos por mes para mantenerlo</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PRECIO -->
+  <section id="precio" style="background:var(--paper)">
+    <div class="wrap price-wrap">
+      <div>
+        <p class="eyebrow">Precio</p>
+        <h2>Un solo pago.<br>La guía es tuya.</h2>
+        <p class="sub">La podés usar en todas tus cuentas, las veces que quieras.</p>
+      </div>
+      <div class="price-box">
+        <div class="small">Guía Bandeja Limpia</div>
+        <div class="price">$10.000 <small>ARS</small></div>
+        <div class="small">Acceso después del pago</div>
+        <a class="btn accent" id="mp-btn" href="https://mpago.la/1gVoKev" target="_blank" rel="noopener">Pagar con Mercado Pago</a>
+        <p class="small" style="margin:16px 0 0;text-align:center">¿Dudas o no te llegó la guía? Escribime a <a href="mailto:barbaravaz29@gmail.com">barbaravaz29@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS -->
+  <section id="preguntas">
+    <div class="wrap">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>Antes de comprar</h2>
+      <div class="faq">
+        <details><summary>¿Tengo que darte mi contraseña?</summary><p>No. Nunca. La guía te enseña a hacerlo vos en tu cuenta. Desconfiá de cualquiera que te pida tu contraseña de Gmail.</p></details>
+        <details><summary>¿Puedo perder mails importantes?</summary><p>El método primero etiqueta y después borra. Revisás antes de borrar, y lo que mandás a la papelera se puede recuperar durante 30 días.</p></details>
+        <details><summary>¿Sirve si tengo miles de mails sin leer?</summary><p>Sí, está pensado para eso. Los filtros se aplican a todos los mails que ya tenés, no solo a los nuevos.</p></details>
+        <details><summary>¿Funciona en el celular?</summary><p>Las etiquetas se ven en el celular, pero los filtros se crean desde la computadora (Gmail en el navegador).</p></details>
+        <details><summary>¿Cómo recibo la guía?</summary><p>Después de pagar con Mercado Pago te llega el acceso a la guía. Si tenés algún problema, escribime y lo resolvemos.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © <span id="y"></span> Bandeja Limpia · Gmail es una marca de Google LLC. Esta guía es independiente y no está afiliada ni respaldada por Google.
+  </div>
+</footer>
+
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
