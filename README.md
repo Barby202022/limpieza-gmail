@@ -15,7 +15,7 @@ La guía **no está en este repo**. Se entrega en PDF desde Google Drive a quien
 
 1. **Settings → Pages**.
 2. **Source:** Deploy from a branch. **Branch:** `main`, carpeta `/ (root)`. **Save**.
-3. En 1 o 2 minutos queda en `https://barby202022.github.io/limpieza-gmail/`
+3. En 1 o 2 minutos queda en `https://barby202022.github.io/limpieza-gmail/`, que redirige a la dirección principal: `https://bandejalimpia.pages.dev` (Cloudflare Pages, se actualiza sola con cada cambio en `main`).
 
 ## Link de pago y contacto
 
