@@ -68,6 +68,9 @@
   .price small{font-size:18px;color:var(--muted);font-weight:500;letter-spacing:0}
   .price-box .btn{display:block;text-align:center;margin-top:12px}
   .price-box #mp-btn{margin-top:20px}
+  .btn.wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#fff}
+  .btn.wa:hover{background:#1ebe5b}
+  .btn.wa svg{width:22px;height:22px}
   .btn.outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
   .btn.outline:hover{background:var(--ink);color:#fff}
   ol.buy{margin:18px 0 0;padding-left:20px;font-size:15px;color:var(--muted)}
@@ -375,27 +378,20 @@
         <div class="small">Te llega a tu mail en PDF</div>
         <ol class="buy">
           <li><b>Pagá</b> con Mercado Pago.</li>
-          <li><b>Completá el formulario</b> de abajo con tu mail.</li>
+          <li><b>Mandame el comprobante</b> por WhatsApp con tu mail.</li>
           <li><b>Recibís la guía</b> en tu mail en el día.</li>
         </ol>
         <a class="btn accent" id="mp-btn" href="https://mpago.la/1gVoKev" target="_blank" rel="noopener">1. Pagar con Mercado Pago</a>
-
-        <form class="order" action="https://formsubmit.co/barbaravaz29@gmail.com" method="POST" enctype="multipart/form-data">
-          <p class="form-title">2. Ya pagué: enviame la guía</p>
-          <input type="hidden" name="_subject" value="Nueva compra: Guía Bandeja Limpia">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="https://barby202022.github.io/limpieza-gmail/#gracias">
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-          <label>Tu nombre<input type="text" name="nombre" required></label>
-          <label>Tu mail (ahí te llega la guía)<input type="email" name="email" required placeholder="nombre@gmail.com"></label>
-          <label>Comprobante de pago <span class="small">(captura o PDF)</span><input type="file" name="comprobante" accept="image/*,.pdf" required></label>
-          <button class="btn outline" type="submit">Enviar y recibir la guía</button>
-        </form>
+        <a class="btn wa" href="https://wa.me/5491127586483?text=%C2%A1Hola!%20Ya%20pagu%C3%A9%20la%20gu%C3%ADa%20Bandeja%20Limpia%20%F0%9F%99%8C%20Te%20mando%20el%20comprobante.%20Mi%20mail%20para%20recibirla%20es%3A%20" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4z"/></svg>
+          2. Ya pagué: enviame la guía
+        </a>
+        <p class="small" style="margin:10px 0 0;text-align:center">Se abre WhatsApp con el mensaje listo: sumá tu mail y la captura del pago.</p>
         <div class="guarantee">
           <svg viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="#3d8b7d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3 l9 3.5 v7 c0 6 -4 9.5 -9 11.5 c-5 -2 -9 -5.5 -9 -11.5 v-7z"/><path d="M9.5 14 l3 3 l6 -6.5"/></g></svg>
           <div><b>Garantía de 7 días</b>Si la guía no te sirve, escribime dentro de los 7 días de la compra y te devuelvo la plata. Sin vueltas.</div>
         </div>
-        <p class="abroad"><b>¿Estás fuera de Argentina?</b> También podés pagar con PayPal o USDT. <a href="mailto:barbaravaz29@gmail.com?subject=Quiero%20la%20gu%C3%ADa%20Bandeja%20Limpia%20desde%20afuera">Escribime</a> y te paso el precio en dólares.</p>
+        <p class="abroad"><b>¿Estás fuera de Argentina?</b> También podés pagar con PayPal o USDT. <a href="https://wa.me/5491127586483?text=%C2%A1Hola!%20Quiero%20la%20gu%C3%ADa%20Bandeja%20Limpia%20y%20estoy%20fuera%20de%20Argentina.%20%C2%BFC%C3%B3mo%20pago%20en%20d%C3%B3lares%3F" target="_blank" rel="noopener">Escribime por WhatsApp</a> y te paso el precio en dólares.</p>
         <p class="small" style="margin:16px 0 0;text-align:center">¿Dudas? Escribime a <a href="mailto:barbaravaz29@gmail.com">barbaravaz29@gmail.com</a></p>
       </div>
     </div>
@@ -412,20 +408,12 @@
         <details><summary>¿Sirve si tengo miles de mails sin leer?</summary><p>Sí, está pensado para eso. Los filtros se aplican a todos los mails que ya tenés, no solo a los nuevos.</p></details>
         <details><summary>¿Funciona en el celular?</summary><p>Las etiquetas se ven en el celular, pero los filtros se crean desde la computadora (Gmail en el navegador).</p></details>
         <details><summary>¿Y si no me sirve?</summary><p>Tenés garantía de 7 días: si la guía no te resulta útil, escribime dentro de los 7 días de la compra y te devuelvo el dinero.</p></details>
-        <details><summary>¿Puedo pagar desde otro país?</summary><p>Sí. Además de Mercado Pago, acepto PayPal y USDT. Escribime a barbaravaz29@gmail.com y te paso el precio en dólares y los datos para pagar.</p></details>
-        <details><summary>¿Cómo recibo la guía?</summary><p>Después de pagar, completá el formulario con tu nombre, tu mail y el comprobante. Te envío la guía en PDF a ese mail, en el día.</p></details>
+        <details><summary>¿Puedo pagar desde otro país?</summary><p>Sí. Además de Mercado Pago, acepto PayPal y USDT. Escribime por WhatsApp y te paso el precio en dólares y los datos para pagar.</p></details>
+        <details><summary>¿Cómo recibo la guía?</summary><p>Después de pagar, tocá el botón verde de WhatsApp y mandame la captura del pago junto con tu mail. Te envío la guía en PDF a ese mail, en el día.</p></details>
       </div>
     </div>
   </section>
 </main>
-
-<div id="gracias" class="thanks">
-  <div>
-    <h3>¡Gracias por tu compra! 🎉</h3>
-    <p class="small" style="font-size:16px">Recibí tus datos. Cuando confirme el pago te mando la guía a tu mail, en el día. Si no la ves, revisá la carpeta de spam.</p>
-    <a class="btn accent" href="#">Volver</a>
-  </div>
-</div>
 
 <footer>
   <div class="wrap">
