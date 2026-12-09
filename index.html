@@ -93,10 +93,27 @@
   details p{color:var(--muted);margin:10px 0 0;max-width:680px}
   .faq{max-width:760px}
 
+  .guarantee{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px 16px;background:var(--accent-soft);border-radius:14px;font-size:14.5px}
+  .guarantee svg{width:28px;flex:none}
+  .guarantee b{display:block;font-size:15px}
+  .abroad{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);text-align:center}
+  .abroad b{color:var(--ink)}
+
+  .sample{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+  .sample-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 10px 30px rgba(42,47,58,.06)}
+  .sample-card .n{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+  .sample-card h3{margin:6px 0 10px;font-size:21px}
+  .sample-card ol{margin:0;padding-left:20px;color:var(--muted);font-size:15.5px}
+  .sample-card li{margin:6px 0}
+  .sample-card li b{color:var(--ink)}
+  .code{display:flex;gap:10px;align-items:center;margin:14px 0;background:var(--bg);border:1px dashed #c9c4b8;border-radius:12px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+  .code span{flex:1;word-break:break-all}
+  .code button{font:inherit;font-family:system-ui,sans-serif;font-size:13px;font-weight:600;border:0;border-radius:999px;padding:7px 12px;background:var(--ink);color:#fff;cursor:pointer}
+
   footer{padding:40px 0 56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 
   @media (max-width:860px){
-    .hero,.after,.price-wrap{grid-template-columns:1fr}
+    .hero,.after,.price-wrap,.sample{grid-template-columns:1fr}
     .hero{padding-top:20px}
     .pains{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr 1fr}
@@ -303,6 +320,30 @@
     </div>
   </section>
 
+  <!-- MUESTRA GRATIS -->
+  <section id="muestra">
+    <div class="wrap sample">
+      <div>
+        <p class="eyebrow">Probalo gratis</p>
+        <h2>Un truco de la guía, ahora mismo.</h2>
+        <p class="sub" style="margin-bottom:0">Así está escrita la guía: corto, claro y listo para copiar. Probá este paso en tu Gmail y fijate cuánto espacio te ocupa la publicidad vieja.</p>
+      </div>
+      <div class="sample-card">
+        <div class="n">Muestra · Paso 1</div>
+        <h3>Encontrá toda la publicidad de hace más de un año</h3>
+        <ol>
+          <li>Abrí Gmail en la <b>computadora</b>.</li>
+          <li>Copiá esto y pegalo en la <b>barra de búsqueda</b> de arriba:</li>
+        </ol>
+        <div class="code"><span id="q">category:promotions older_than:1y</span><button type="button" id="copy">Copiar</button></div>
+        <ol start="3">
+          <li>Apretá <b>Enter</b>. Esos son todos los mails de promociones con más de un año.</li>
+          <li>Todavía <b>no borres nada</b>: en la guía te muestro cómo revisarlos y limpiarlos sin perder lo importante.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <!-- QUÉ INCLUYE -->
   <section>
     <div class="wrap">
@@ -350,6 +391,11 @@
           <label>Comprobante de pago <span class="small">(captura o PDF)</span><input type="file" name="comprobante" accept="image/*,.pdf" required></label>
           <button class="btn outline" type="submit">Enviar y recibir la guía</button>
         </form>
+        <div class="guarantee">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="#3d8b7d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3 l9 3.5 v7 c0 6 -4 9.5 -9 11.5 c-5 -2 -9 -5.5 -9 -11.5 v-7z"/><path d="M9.5 14 l3 3 l6 -6.5"/></g></svg>
+          <div><b>Garantía de 7 días</b>Si la guía no te sirve, escribime dentro de los 7 días de la compra y te devuelvo la plata. Sin vueltas.</div>
+        </div>
+        <p class="abroad"><b>¿Estás fuera de Argentina?</b> También podés pagar con PayPal o USDT. <a href="mailto:barbaravaz29@gmail.com?subject=Quiero%20la%20gu%C3%ADa%20Bandeja%20Limpia%20desde%20afuera">Escribime</a> y te paso el precio en dólares.</p>
         <p class="small" style="margin:16px 0 0;text-align:center">¿Dudas? Escribime a <a href="mailto:barbaravaz29@gmail.com">barbaravaz29@gmail.com</a></p>
       </div>
     </div>
@@ -365,6 +411,8 @@
         <details><summary>¿Puedo perder mails importantes?</summary><p>El método primero etiqueta y después borra. Revisás antes de borrar, y lo que mandás a la papelera se puede recuperar durante 30 días.</p></details>
         <details><summary>¿Sirve si tengo miles de mails sin leer?</summary><p>Sí, está pensado para eso. Los filtros se aplican a todos los mails que ya tenés, no solo a los nuevos.</p></details>
         <details><summary>¿Funciona en el celular?</summary><p>Las etiquetas se ven en el celular, pero los filtros se crean desde la computadora (Gmail en el navegador).</p></details>
+        <details><summary>¿Y si no me sirve?</summary><p>Tenés garantía de 7 días: si la guía no te resulta útil, escribime dentro de los 7 días de la compra y te devuelvo el dinero.</p></details>
+        <details><summary>¿Puedo pagar desde otro país?</summary><p>Sí. Además de Mercado Pago, acepto PayPal y USDT. Escribime a barbaravaz29@gmail.com y te paso el precio en dólares y los datos para pagar.</p></details>
         <details><summary>¿Cómo recibo la guía?</summary><p>Después de pagar, completá el formulario con tu nombre, tu mail y el comprobante. Te envío la guía en PDF a ese mail, en el día.</p></details>
       </div>
     </div>
@@ -385,6 +433,14 @@
   </div>
 </footer>
 
-<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+document.getElementById('copy').addEventListener('click', function(){
+  var b = this, t = document.getElementById('q').textContent;
+  function done(){ b.textContent = '¡Copiado!'; setTimeout(function(){ b.textContent = 'Copiar'; }, 1800); }
+  if (navigator.clipboard) { navigator.clipboard.writeText(t).then(done, function(){}); }
+  else { var r = document.createRange(); r.selectNodeContents(document.getElementById('q')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+});
+</script>
 </body>
 </html>
