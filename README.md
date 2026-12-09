@@ -28,4 +28,4 @@ Para cambiarlos: abrí `index.html` → lápiz (Edit) → Ctrl+F → reemplazá 
 
 ## Cambiar el precio
 
-En `index.html` buscá `10.000` (aparece 2 veces).
+En `index.html` buscá `10.000` (aparece en el botón de arriba y en la sección de precios; también hay paquetes de 20.000 y 40.000).
